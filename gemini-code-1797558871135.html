@@ -1,0 +1,96 @@
+<div id="auth-screen" class="auth-wrap">
+  <div class="auth-header">
+    <h1 id="auth-brand-name">KASIR USAHA</h1>
+    <p id="auth-brand-sub">Sistem Kasir Kafe, Rental PS &amp; Servis</p>
+    <button type="button" id="auth-btn-rename">ganti nama</button>
+  </div>
+
+  <img src="comic-banner.jpg" alt="Banner Komik" class="auth-comic" />
+
+  <div class="auth-roles" role="group" aria-label="Pilih Peran Masuk">
+    <button type="button" class="auth-role active" data-role="pemilik">Pemilik</button>
+    <button type="button" class="auth-role" data-role="kasir">Kasir</button>
+    <button type="button" class="auth-role" data-role="teknisi">Teknisi</button>
+  </div>
+
+  <label for="auth-branch">Cabang</label>
+  <select id="auth-branch">
+    <option value="utama">Cabang Utama</option>
+  </select>
+
+  <label for="auth-pin">PIN Keamanan</label>
+  <input id="auth-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" />
+
+  <button type="button" id="auth-submit">Masuk Sistem →</button>
+
+  <p class="auth-hint">PIN awal: Pemilik 1234 · Kasir 0000 · Teknisi 1357</p>
+  <button type="button" id="auth-open-settings">Pengaturan Nama Usaha</button>
+</div>
+
+<script>
+(() => {
+  const BRAND_KEY = "kasir_usaha_brand_v1";
+  const DEFAULT_BRAND = {
+    name: "KASIR USAHA",
+    subtitle: "Sistem Kasir Kafe, Rental PS & Servis"
+  };
+
+  function getBrand() {
+    try {
+      return { ...DEFAULT_BRAND, ...JSON.parse(localStorage.getItem(BRAND_KEY) || "{}") };
+    } catch {
+      return { ...DEFAULT_BRAND };
+    }
+  }
+
+  function renderBrand() {
+    const b = getBrand();
+    document.getElementById("auth-brand-name").textContent = b.name;
+    document.getElementById("auth-brand-sub").textContent = b.subtitle;
+  }
+
+  function openBrandEditor() {
+    const current = getBrand();
+    const nextName = prompt("Nama Usaha:", current.name);
+    if (nextName === null) return;
+    const nextSub = prompt("Subjudul Usaha:", current.subtitle);
+    if (nextSub === null) return;
+
+    localStorage.setItem(BRAND_KEY, JSON.stringify({
+      name: nextName.trim() || DEFAULT_BRAND.name,
+      subtitle: nextSub.trim() || DEFAULT_BRAND.subtitle
+    }));
+    renderBrand();
+  }
+
+  let selectedRole = "pemilik";
+  document.querySelectorAll(".auth-role").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".auth-role").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedRole = btn.dataset.role;
+    });
+  });
+
+  document.getElementById("auth-btn-rename").addEventListener("click", openBrandEditor);
+  document.getElementById("auth-open-settings").addEventListener("click", openBrandEditor);
+
+  document.getElementById("auth-submit").addEventListener("click", () => {
+    const branch = document.getElementById("auth-branch").value;
+    const pin = document.getElementById("auth-pin").value.trim();
+    const expectedPin = { pemilik: "1234", kasir: "0000", teknisi: "1357" }[selectedRole];
+
+    if (pin !== expectedPin) {
+      alert("PIN tidak sesuai untuk peran yang dipilih.");
+      return;
+    }
+
+    // Sambungkan ke fungsi masuk di HTML lama Anda (hindari duplikasi listener)
+    if (typeof window.onPosAuthenticated === "function") {
+      window.onPosAuthenticated({ role: selectedRole, branch });
+    }
+  });
+
+  renderBrand();
+})();
+</script>
