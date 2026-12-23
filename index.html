@@ -244,6 +244,9 @@ nav a.on { background: var(--soft); color: var(--main); }
 .sync-pill.syncing .sync-dot { background:#f59e0b; }
 .sync-pill.err .sync-dot { background:#dc2626; }
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d63dc">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div id="app"><div style="max-width:420px;margin:28px auto;padding:18px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;font-family:system-ui,sans-serif"><b>Kasir Usaha</b><p style="color:#64748b;font-size:13px">Memuat aplikasi...</p></div></div>
@@ -941,6 +944,11 @@ function viewLap(){
   a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tab=t;render()}};
 });
 try{render()}catch(err){app.innerHTML='<div class="card" style="margin:20px"><b>Gagal memuat tampilan</b><div class="note">'+esc(err&&err.message?err.message:String(err))+'</div><button id="resetApp">Reset data lokal & muat ulang</button></div>';var rb=document.querySelector('#resetApp');if(rb)rb.onclick=function(){try{localStorage.removeItem(K);localStorage.removeItem(K1)}catch(e){}location.reload()}}
-try{fbStartListener()}catch(e){}</script>
+try{fbStartListener()}catch(e){}if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

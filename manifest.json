@@ -1,0 +1,25 @@
+{
+  "name": "Kasir Usaha",
+  "short_name": "Kasir Usaha",
+  "description": "Aplikasi kasir, menu, servis, sewa PlayStation, absensi, shift, dan sinkronisasi realtime.",
+  "start_url": "/KASIR-USAHA/",
+  "scope": "/KASIR-USAHA/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d63dc",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
