@@ -193,7 +193,6 @@ details.lain summary { cursor: pointer; font-weight: 700; color: var(--ink-secon
 .pl-welcome-body h1 { font-size: 32px; font-weight: 800; line-height: 1.12; margin: 0 0 10px; }
 .pl-welcome-body p { font-size: 14px; color: var(--mute); margin: 0 0 24px; }
 .pl-btn-dark { background: var(--ink); color: var(--bg); border-radius: 14px; min-height: 50px; margin-bottom: 10px; }
-.pl-btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 14px; min-height: 50px; }
 .pl-mascot-bottom { width: 100%; height: 210px; display: flex; align-items: flex-end; justify-content: center; }
 .pl-mascot-body { width: 108%; height: 190px; background: var(--main); border-top-left-radius: 50% 62%; border-top-right-radius: 50% 62%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
 .pl-eyes { display: flex; gap: 14px; margin-bottom: 10px; }
@@ -218,7 +217,6 @@ details.lain summary { cursor: pointer; font-weight: 700; color: var(--ink-secon
 .login-error { color: #fee2e2; background: rgba(185,28,28,0.35); border-radius: 8px; padding: 6px 8px; margin-top: 8px; text-align: center; font-size: 12.5px; display: none; }
 #pl-login .login-error:not(:empty) { display: block; }
 .login-submit { background: #0f2544; color: #fff; margin-top: 12px; min-height: 50px; border-radius: 14px; }
-.login-hint { border-top: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85); margin-top: 14px; padding-top: 12px; text-align: center; font-size: 12px; }
 nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 6px 10px calc(env(safe-area-inset-bottom, 0px) + 6px); z-index: 20; }
 nav > div { max-width: 980px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; }
 nav a { flex: none; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--mute); text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -489,7 +487,6 @@ function sugAuto(root){
     inp.addEventListener('input',show);inp.addEventListener('focus',show);inp.addEventListener('blur',function(){setTimeout(function(){box.hidden=true},200)});
   });
 }
-function lumHex(c){var m=/^#?([0-9a-f]{6})$/i.exec(c);if(!m)return 1;var n=parseInt(m[1],16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255}
 function applyTema(){
   var t=S.tema||{},b=document.body.style;b.background='';
   if(t.foto)b.background='url('+t.foto+') center/cover fixed';
@@ -593,29 +590,18 @@ function render(){
 
 /* Login */
 function viewLogin(){
-  var picks=['owner','kasir','teknisi'],selRole='owner';
-  app.innerHTML='<div id="ploppWrap"><div id="pl-welcome" class="pl-screen active"><div class="pl-top-shapes"><div class="pl-blob-main"></div><div class="pl-dot-dark"></div><div class="pl-blob-soft"></div></div><div class="pl-welcome-body"><h1>Kasir Usaha</h1><p>Kelola penjualan, menu, servis, sewa PlayStation, absensi, shift, dan multi-cabang.</p><button id="goLogin" class="pl-btn-dark">Masuk dengan PIN</button><button id="goDemo" class="pl-btn-outline">Isi data contoh & masuk</button></div><div class="pl-mascot-bottom"><div class="pl-mascot-body"><div class="pl-eyes"><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div></div><div class="pl-nose"><span></span><span></span></div></div></div></div><div id="pl-login" class="pl-screen"><button class="pl-back" id="backW" aria-label="Kembali">←</button><div class="pl-mascot-top"><div class="pl-eyes"><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div></div><div class="pl-nose"><span></span><span></span></div></div><div class="pl-login-body"><h2>Masuk</h2><label>Peran</label><div class="role-picks"><button type="button" data-r="owner" class="active">Pemilik</button><button type="button" data-r="kasir">Kasir</button><button type="button" data-r="teknisi">Teknisi</button></div><label for="lcab">Cabang</label><select id="lcab">'+DB.cab.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===DB.aktif?' selected':'')+'>'+esc(c.nama)+'</option>'}).join('')+'</select><label for="lpin">PIN</label><input id="lpin" class="login-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••"><div class="login-error" id="lerr"></div><button id="lok" class="login-submit">Masuk</button><label for="lroom" style="margin-top:10px">Kode Room Sync</label><input id="lroom" value="'+esc(FB_ROOM)+'" placeholder="contoh: rova-pusat"><div style="margin-top:8px;display:flex;justify-content:center"><span class="sync-pill '+FB_STATUS.state+'" data-fb-status="1"><i class="sync-dot"></i><span class="fb-lbl">'+esc(FB_STATUS.text)+'</span></span></div></div></div></div>';
+  var selRole='owner';
+  app.innerHTML='<div id="ploppWrap"><div id="pl-welcome" class="pl-screen active"><div class="pl-top-shapes"><div class="pl-blob-main"></div><div class="pl-dot-dark"></div><div class="pl-blob-soft"></div></div><div class="pl-welcome-body"><h1>Kasir Usaha</h1><p>Kelola penjualan, menu, servis, sewa PlayStation, absensi, shift, dan multi-cabang.</p><button id="goLogin" class="pl-btn-dark">Masuk dengan PIN</button></div><div class="pl-mascot-bottom"><div class="pl-mascot-body"><div class="pl-eyes"><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div></div><div class="pl-nose"><span></span><span></span></div></div></div></div><div id="pl-login" class="pl-screen"><button class="pl-back" id="backW" aria-label="Kembali">←</button><div class="pl-mascot-top"><div class="pl-eyes"><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div><div class="pl-eye-wrap"><div class="pl-brow"></div><div class="pl-eye"><div class="pl-pupil"></div></div></div></div><div class="pl-nose"><span></span><span></span></div></div><div class="pl-login-body"><h2>Masuk</h2><label>Peran</label><div class="role-picks"><button type="button" data-r="owner" class="active">Pemilik</button><button type="button" data-r="kasir">Kasir</button><button type="button" data-r="teknisi">Teknisi</button></div><label for="lcab">Cabang</label><select id="lcab">'+DB.cab.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===DB.aktif?' selected':'')+'>'+esc(c.nama)+'</option>'}).join('')+'</select><label for="lpin">PIN</label><input id="lpin" class="login-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"><div class="login-error" id="lerr"></div><button id="lok" class="login-submit">Masuk</button><label for="lroom" style="margin-top:10px">Kode Room Sync</label><input id="lroom" value="'+esc(FB_ROOM)+'" placeholder="contoh: rova-pusat"><div style="margin-top:8px;display:flex;justify-content:center"><span class="sync-pill '+FB_STATUS.state+'" data-fb-status="1"><i class="sync-dot"></i><span class="fb-lbl">'+esc(FB_STATUS.text)+'</span></span></div></div></div></div>';
   var w=$('#pl-welcome'),l=$('#pl-login');
   $('#goLogin').onclick=function(){w.classList.remove('active');l.classList.add('active');$('#lpin').focus()};
   $('#backW').onclick=function(){l.classList.remove('active');w.classList.add('active')};
   document.querySelectorAll('.role-picks button').forEach(function(b){b.onclick=function(){selRole=b.dataset.r;document.querySelectorAll('.role-picks button').forEach(function(x){x.classList.toggle('active',x===b)});$('#lerr').textContent=''}});
-  $('#lok').onclick=function(){var lr=$('#lroom');if(lr&&lr.value.trim()&&lr.value.trim()!==FB_ROOM){fbSetRoom(lr.value.trim(),false)}
+  $('#lok').onclick=function(){
+    var lr=$('#lroom');if(lr&&lr.value.trim()&&lr.value.trim()!==FB_ROOM){fbSetRoom(lr.value.trim(),false)}
     var pin=$('#lpin').value.trim();
     var expected=String((S.pin&&S.pin[selRole])||(selRole==='owner'?'1234':selRole==='teknisi'?'1357':'0000')).trim();
-    if(pin!==expected){$('#lerr').textContent='PIN salah untuk peran ini (harapan: '+expected+').';return}
+    if(pin!==expected){$('#lerr').textContent='PIN salah untuk peran ini.';return}
     gantiCab($('#lcab').value);role=selRole;tab=role==='owner'?'home':ROLETAB[role][0];render();
-  };
-  $('#goDemo').onclick=function(){
-    S={modal:5000000,stok:[],beli:[],jual:[],biaya:[],pin:S.pin,toko:S.toko||'ROVA Lounge',tema:S.tema,mode:S.mode,qris:S.qris};
-    S.unit=[{id:1,ts:Date.now(),nama:'PS4 Slim #1',beli:1800000,servis:[{ket:'Thermal paste',biaya:50000,ts:Date.now()}],terjual:false}];
-    S.menu=[{id:1,nama:'Kopi susu',kat:'kopi',harga:18000,varian:[],resep:[{bahan:'Kopi bubuk (g)',qty:18},{bahan:'Gelas (pcs)',qty:1}]},{id:2,nama:'Es teh manis',kat:'nonkopi',harga:8000,varian:[],resep:[{bahan:'Teh (pcs)',qty:1},{bahan:'Gelas (pcs)',qty:1}]}];
-    S.karyawan=[{id:1,nama:'Rina',gaji:80000,pin:'1111'}];S.absen=[];
-    S.paket=[{id:1,nama:'Paket 3 jam',kat:'PS4',menit:180,harga:20000}];
-    S.stasiun=[{id:1,nama:'PS3 #1',tipe:'PS3'},{id:2,nama:'PS4 #1',tipe:'PS4'},{id:3,nama:'PS5 #1',tipe:'PS5'}];
-    S.member=[];S.sewa=[];S.part=[{id:1,nama:'Thermal paste',harga:15000,stok:10,hj:25000}];
-    S.tiket=[];S.noSrv=0;S.rutin=[];S.aset=[];S.shift=[];
-    addBeli('Kopi bubuk (g)',900,135000);addBeli('Teh (pcs)',100,25000);addBeli('Gelas (pcs)',200,140000);
-    save();role='owner';tab='home';render();
   };
 }
 
@@ -779,7 +765,7 @@ function modalTunai(t){
 }
 function modalQris(t){
   var m=document.createElement('div');m.className='modal';
-  var img=S.qris?'<img class="qr" src="'+S.qris+'" alt="QRIS">':'<div class="qr" style="display:grid;place-items:center;color:#0f172a;font-weight:800">QRIS DEMO<br>'+rp(t.total)+'</div>';
+  var img=S.qris?'<img class="qr" src="'+S.qris+'" alt="QRIS">':'<div class="qr" style="display:grid;place-items:center;color:#0f172a;font-weight:800">QRIS<br>'+rp(t.total)+'</div>';
   m.innerHTML='<div class="sheet" style="text-align:center"><b>Bayar QRIS</b>'+img+'<div class="total">'+rp(t.total)+'</div><button id="ok">Konfirmasi pembayaran</button><button class="alt" id="no">Batal</button></div>';
   document.body.appendChild(m);
   m.querySelector('#no').onclick=function(){m.remove()};
@@ -871,19 +857,19 @@ function viewAbsen(){
   app.innerHTML=h;
   document.querySelectorAll('[data-ah]').forEach(function(b){b.onclick=function(){var k=S.karyawan.filter(function(x){return x.id===+b.dataset.ah})[0];S.absen.push({id:Date.now(),kid:k.id,nama:k.nama,tgl:hari,st:'hadir',gaji:k.gaji,nom:k.gaji,ts:Date.now()});save();render()}});
   S.kasbon=S.kasbon||[];
-var kbHtml='<div class="card"><h2>Kasbon & rekap gaji</h2>';
-if(S.karyawan.length){
-  kbHtml+=S.karyawan.map(function(k){
-    var hadirF=S.absen.filter(function(a){return a.kid===k.id}).reduce(function(a,x){return a+((ST[x.st]||ST.hadir).f)},0);
-    var kbTot=S.kasbon.filter(function(x){return x.kid===k.id}).reduce(function(a,x){return a+(x.nom||0)},0);
-    var bersih=Math.max(0,hadirF*(k.gaji||0)-kbTot);
-    return '<div class="item"><div><b>'+esc(k.nama)+'</b><div class="mute">Hadir '+hadirF+' hr · Kasbon '+rp(kbTot)+'</div></div><div style="text-align:right"><b>'+rp(bersih)+'</b><br><button class="alt" data-kb="'+k.id+'" style="width:auto;margin:4px 0 0;padding:2px 10px;font-size:12px">+ Kasbon</button></div></div>';
-  }).join('');
-}else kbHtml+='<div class="mute">Belum ada karyawan.</div>';
-kbHtml+='</div>';
-app.insertAdjacentHTML('beforeend',kbHtml);
-document.querySelectorAll('[data-kb]').forEach(function(b){b.onclick=function(){var kid=+b.dataset.kb;dlg('Catat kasbon',[{l:'Nominal (Rp)',t:'number'},{l:'Catatan',v:''}],'Simpan',function(v){var nom=parseFloat(v[0])||0;if(!(nom>0))return;S.kasbon.push({id:Date.now(),kid:kid,nom:nom,ket:v[1].trim(),ts:Date.now()});save();render()})}});
-if($('#ksv'))$('#ksv').onclick=function(){var n=$('#kn').value.trim(),g=parseFloat($('#kg').value)||0;if(!n)return;S.karyawan.push({id:Date.now(),nama:n,gaji:g,pin:''});save();render()};
+  var kbHtml='<div class="card"><h2>Kasbon & rekap gaji</h2>';
+  if(S.karyawan.length){
+    kbHtml+=S.karyawan.map(function(k){
+      var hadirF=S.absen.filter(function(a){return a.kid===k.id}).reduce(function(a,x){return a+((ST[x.st]||ST.hadir).f)},0);
+      var kbTot=S.kasbon.filter(function(x){return x.kid===k.id}).reduce(function(a,x){return a+(x.nom||0)},0);
+      var bersih=Math.max(0,hadirF*(k.gaji||0)-kbTot);
+      return '<div class="item"><div><b>'+esc(k.nama)+'</b><div class="mute">Hadir '+hadirF+' hr · Kasbon '+rp(kbTot)+'</div></div><div style="text-align:right"><b>'+rp(bersih)+'</b><br><button class="alt" data-kb="'+k.id+'" style="width:auto;margin:4px 0 0;padding:2px 10px;font-size:12px">+ Kasbon</button></div></div>';
+    }).join('');
+  }else kbHtml+='<div class="mute">Belum ada karyawan.</div>';
+  kbHtml+='</div>';
+  app.insertAdjacentHTML('beforeend',kbHtml);
+  document.querySelectorAll('[data-kb]').forEach(function(b){b.onclick=function(){var kid=+b.dataset.kb;dlg('Catat kasbon',[{l:'Nominal (Rp)',t:'number'},{l:'Catatan',v:''}],'Simpan',function(v){var nom=parseFloat(v[0])||0;if(!(nom>0))return;S.kasbon.push({id:Date.now(),kid:kid,nom:nom,ket:v[1].trim(),ts:Date.now()});save();render()})}});
+  if($('#ksv'))$('#ksv').onclick=function(){var n=$('#kn').value.trim(),g=parseFloat($('#kg').value)||0;if(!n)return;S.karyawan.push({id:Date.now(),nama:n,gaji:g,pin:''});save();render()};
 }
 
 /* Tiket Servis */
